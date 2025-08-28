@@ -1,0 +1,1267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apptent - AI Voice Agents & Chatbots</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Poppins:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Reset and base styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary-orange: #FF6A00;
+            --secondary-orange: #FF8533;
+            --white: #FFFFFF;
+            --text-dark: #212121;
+            --text-medium: #424242;
+            --text-light: #757575;
+            --bg-light: #F9F9F9;
+            --border-color: #E0E0E0;
+            --shadow-sm: 0 2px 4px rgba(0,0,0,0.05);
+            --shadow-md: 0 4px 10px rgba(0,0,0,0.08);
+            --shadow-lg: 0 8px 20px rgba(0,0,0,0.12);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: var(--white);
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 15px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .text-center {
+            text-align: center;
+        }
+        
+        .mb-3 {
+            margin-bottom: 15px;
+        }
+        
+        .mb-4 {
+            margin-bottom: 20px;
+        }
+        
+        .mb-5 {
+            margin-bottom: 30px;
+        }
+        
+        .mb-6 {
+            margin-bottom: 40px;
+        }
+        
+        .mb-8 {
+            margin-bottom: 60px;
+        }
+        
+        .section-header {
+            max-width: 700px;
+            margin: 0 auto 40px;
+        }
+        
+        .section-header h2 {
+            font-size: 36px;
+            margin-bottom: 10px;
+            color: var(--text-dark);
+        }
+        
+        .section-header p {
+            font-size: 18px;
+            color: var(--text-medium);
+        }
+        
+        .section-bg-light {
+            background-color: var(--bg-light);
+        }
+        
+        /* Header styles */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: var(--white);
+            z-index: 1000;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 800;
+            font-size: 24px;
+            color: var(--text-dark);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .logo:hover {
+            transform: scale(1.05);
+        }
+        
+        .logo-circle {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--primary-orange);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 10px;
+        }
+        
+        .logo i {
+            color: var(--white);
+            font-size: 20px;
+        }
+        
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 35px;
+        }
+        
+        .nav-menu a {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 500;
+            color: var(--text-medium);
+            text-decoration: none;
+            font-size: 16px;
+            transition: var(--transition);
+            position: relative;
+        }
+        
+        .nav-menu a:after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary-orange);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-menu a:hover {
+            color: var(--primary-orange);
+        }
+        
+        .nav-menu a:hover:after {
+            width: 100%;
+        }
+        
+        .cta-button {
+            background-color: var(--primary-orange);
+            color: var(--white);
+            padding: 10px 24px;
+            border-radius: 30px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 500;
+            text-decoration: none;
+            transition: var(--transition);
+            display: inline-block;
+            margin-left: 10px;
+        }
+        
+        .cta-button:hover {
+            background-color: var(--secondary-orange);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+        
+        /* Mobile menu */
+        .mobile-menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--text-dark);
+        }
+        
+        /* Mobile nav menu */
+        @media (max-width: 768px) {
+            .nav-menu {
+                position: fixed;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background-color: var(--white);
+                flex-direction: column;
+                padding: 20px;
+                gap: 20px;
+                box-shadow: var(--shadow-md);
+                transform: translateY(-100%);
+                opacity: 0;
+                visibility: hidden;
+                transition: var(--transition);
+            }
+            
+            .nav-menu.active {
+                transform: translateY(0);
+                opacity: 1;
+                visibility: visible;
+            }
+            
+            .hero-cta {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+        
+        /* Hero section */
+        .hero {
+            padding-top: 120px;
+            padding-bottom: 100px;
+            background: linear-gradient(135deg, var(--white) 60%, var(--bg-light) 40%);
+            position: relative;
+        }
+        
+        .hero-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+        
+        .hero-content h1 {
+            font-size: 48px;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            color: var(--text-dark);
+        }
+        
+        .hero-content .highlight {
+            color: var(--primary-orange);
+        }
+        
+        .hero-content p {
+            font-size: 20px;
+            color: var(--text-medium);
+            margin-bottom: 30px;
+            max-width: 90%;
+        }
+        
+        .hero-cta {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .primary-button {
+            background-color: var(--primary-orange);
+            color: var(--white);
+            padding: 14px 30px;
+            border-radius: 30px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 500;
+            font-size: 16px;
+            text-decoration: none;
+            transition: var(--transition);
+            display: inline-block;
+        }
+        
+        .primary-button:hover {
+            background-color: var(--secondary-orange);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .secondary-button {
+            background-color: transparent;
+            color: var(--primary-orange);
+            padding: 14px 30px;
+            border-radius: 30px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 500;
+            font-size: 16px;
+            text-decoration: none;
+            border: 2px solid var(--primary-orange);
+            transition: var(--transition);
+            display: inline-block;
+        }
+        
+        .secondary-button:hover {
+            color: var(--white);
+            background-color: var(--primary-orange);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .hero-image {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .hero-image img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: var(--shadow-lg);
+        }
+        
+        /* Features section */
+        .features {
+            padding: 80px 0;
+        }
+        
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+        
+        .feature-card {
+            background-color: var(--white);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+            text-align: center;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background-color: var(--bg-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+        
+        .feature-icon i {
+            font-size: 28px;
+            color: var(--primary-orange);
+        }
+        
+        .feature-card h3 {
+            font-size: 22px;
+            margin-bottom: 10px;
+        }
+        
+        .feature-card p {
+            color: var(--text-medium);
+            font-size: 16px;
+        }
+        
+        /* Services section */
+        .services {
+            padding: 80px 0;
+            background-color: var(--bg-light);
+        }
+        
+        .service-tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 50px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .tab-button {
+            background-color: transparent;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 500;
+            font-size: 16px;
+            color: var(--text-medium);
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .tab-button.active {
+            background-color: var(--primary-orange);
+            color: var(--white);
+        }
+        
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .service-details {
+            background-color: var(--white);
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .service-highlight {
+            font-size: 64px;
+            color: var(--primary-orange);
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+        
+        /* Stats section */
+        .stats {
+            padding: 60px 0;
+            background-color: var(--primary-orange);
+            color: var(--white);
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+        }
+        
+        .stat-card {
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 40px;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+        
+        .stat-label {
+            font-size: 16px;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        /* Case studies section */
+        .case-studies {
+            padding: 80px 0;
+        }
+        
+        .case-tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 50px;
+        }
+        
+        .case-tab-button {
+            display: flex;
+            align-items: center;
+            background-color: transparent;
+            padding: 10px 25px;
+            border-radius: 30px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 500;
+            font-size: 16px;
+            color: var(--text-medium);
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            gap: 10px;
+        }
+        
+        .case-tab-button.active {
+            background-color: var(--primary-orange);
+            color: var(--white);
+        }
+        
+        .case-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+        }
+        
+        .case-card {
+            background-color: var(--white);
+            border-radius: 10px;
+            box-shadow: var(--shadow-md);
+            overflow: hidden;
+            transition: var(--transition);
+        }
+        
+        .case-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .case-header {
+            padding: 25px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .case-flag {
+            width: 32px;
+            height: 24px;
+            object-fit: cover;
+            border-radius: 4px;
+        }
+        
+        .case-title h3 {
+            font-size: 20px;
+            margin-bottom: 5px;
+        }
+        
+        .case-industry {
+            font-size: 14px;
+            color: var(--text-light);
+        }
+        
+        .case-content {
+            padding: 0 25px 25px;
+        }
+        
+        .case-challenge {
+            margin-bottom: 20px;
+        }
+        
+        .case-challenge h4 {
+            font-size: 16px;
+            margin-bottom: 8px;
+            color: var(--text-dark);
+        }
+        
+        .case-challenge p {
+            font-size: 15px;
+            color: var(--text-medium);
+        }
+        
+        .case-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .case-stat {
+            background-color: var(--bg-light);
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+        }
+        
+        .case-stat-value {
+            font-size: 26px;
+            font-weight: 700;
+            color: var(--primary-orange);
+        }
+        
+        .case-stat-label {
+            font-size: 14px;
+            color: var(--text-medium);
+        }
+        
+        /* Consultation Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 1001;
+            overflow: auto;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .modal.active {
+            display: flex;
+            opacity: 1;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-content {
+            background-color: var(--white);
+            border-radius: 10px;
+            width: 90%;
+            max-width: 900px;
+            max-height: 90vh;
+            overflow: hidden;
+            position: relative;
+            transform: scale(0.9);
+            transition: transform 0.3s ease;
+        }
+        
+        .modal.active .modal-content {
+            transform: scale(1);
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 24px;
+            color: var(--text-light);
+            background: none;
+            border: none;
+            cursor: pointer;
+            z-index: 10;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: rgba(255, 255, 255, 0.8);
+        }
+        
+        .close-modal:hover {
+            color: var(--primary-orange);
+            background-color: var(--white);
+        }
+        
+        .calendly-inline-widget {
+            min-height: 700px;
+            height: 100%;
+            width: 100%;
+        }
+        
+        /* CTA section */
+        .cta {
+            padding: 80px 0;
+            background: linear-gradient(135deg, var(--primary-orange) 0%, var(--secondary-orange) 100%);
+            color: var(--white);
+            text-align: center;
+        }
+        
+        .cta h2 {
+            font-size: 36px;
+            margin-bottom: 20px;
+        }
+        
+        .cta p {
+            font-size: 20px;
+            margin-bottom: 30px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .primary-button-white {
+            background-color: var(--white);
+            color: var(--primary-orange);
+        }
+        
+        .primary-button-white:hover {
+            background-color: #f5f5f5;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--text-dark);
+            color: var(--white);
+            padding: 50px 0 30px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column h4 {
+            font-size: 18px;
+            margin-bottom: 20px;
+            position: relative;
+        }
+        
+        .footer-column h4:after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background-color: var(--primary-orange);
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-links a {
+            color: #BDBDBD;
+            text-decoration: none;
+            font-size: 14px;
+            transition: var(--transition);
+        }
+        
+        .footer-links a:hover {
+            color: var(--white);
+            transform: translateX(5px);
+            display: inline-block;
+        }
+        
+        .contact-info {
+            font-size: 14px;
+            color: #BDBDBD;
+            margin-bottom: 10px;
+        }
+        
+        .contact-info i {
+            margin-right: 10px;
+            color: var(--primary-orange);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #424242;
+            font-size: 14px;
+            color: #757575;
+        }
+        
+        /* Responsive styles */
+        @media (max-width: 992px) {
+            .hero-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .feature-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .case-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-menu, .hero-cta {
+                display: none;
+            }
+            
+            .mobile-menu-toggle {
+                display: block;
+            }
+            
+            .hero-content h1 {
+                font-size: 32px;
+            }
+            
+            .hero-content p {
+                font-size: 16px;
+            }
+            
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            
+            .hero-cta {
+                display: flex;
+                flex-direction: column;
+            }
+            
+            .modal-content {
+                width: 95%;
+                height: 95vh;
+            }
+            
+            .calendly-inline-widget {
+                min-height: 500px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <a href="#" class="logo">
+                <div class="logo-circle">
+                    <i class="fas fa-brain"></i>
+                </div>
+                Apptent
+            </a>
+            
+            <ul class="nav-menu">
+                <li><a href="#features">Features</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#case-studies">Case Studies</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            
+            <a href="#consultation" class="cta-button">Book Consultation</a>
+            
+            <button class="mobile-menu-toggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-container">
+                <div class="hero-content">
+                    <h1>The Future of <span class="highlight">Customer Support</span> Is Here</h1>
+                    <p>Transform your customer experience with intelligent AI voice agents and chatbots that never sleep, reducing costs by up to 65% while increasing satisfaction.</p>
+                    <div class="hero-cta">
+                        <a href="#consultation" class="primary-button">Start Free Consultation</a>
+                        <a href="#case-studies" class="secondary-button">See Case Studies</a>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <img src="https://picsum.photos/seed/ai-support/600/400.jpg" alt="AI Customer Support">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features">
+        <div class="container">
+            <div class="section-header text-center">
+                <h2>Why Choose Apptent?</h2>
+                <p>Leading the way in AI-powered customer solutions since 2020</p>
+            </div>
+            
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-microphone"></i>
+                    </div>
+                    <h3>Advanced Voice Recognition</h3>
+                    <p>Our AI voice agents understand context, emotion, and intent with industry-leading accuracy in 24+ languages.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Measurable Results</h3>
+                    <p>Reduce wait times by up to 78% and increase satisfaction rates with our proven AI solutions.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-sync-alt"></i>
+                    </div>
+                    <h3>Seamless Integration</h3>
+                    <p>Connect with your existing systems in days, not months. We work with CRMs, helpdesks, and more.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services">
+        <div class="container">
+            <div class="section-header text-center">
+                <h2>Our AI Services</h2>
+                <p>Custom solutions tailored to your business needs</p>
+            </div>
+            
+            <div class="service-tabs">
+                <button class="tab-button active" data-tab="voice-agents">AI Voice Agents</button>
+                <button class="tab-button" data-tab="chatbots">Intelligent Chatbots</button>
+                <button class="tab-button" data-tab="automation">Workflow Automation</button>
+            </div>
+            
+            <div id="voice-agents" class="tab-content active">
+                <div class="service-details">
+                    <div class="service-highlight">78%</div>
+                    <h2>Reduced Wait Times</h2>
+                    <p>Our AI voice agents handle complex customer inquiries with 98% accuracy, understanding context and intent like a human representative. Integration with your systems takes days, not months.</p>
+                    <p>Unlike traditional IVR systems, our voice agents use advanced natural language processing to navigate complex conversations, extract key information, and provide relevant solutions.</p>
+                    
+                    <div class="case-stats">
+                        <div class="case-stat">
+                            <div class="case-stat-value">24/7</div>
+                            <div class="case-stat-label">Availability</div>
+                        </div>
+                        <div class="case-stat">
+                            <div class="case-stat-value">65%</div>
+                            <div class="case-stat-label">Cost Reduction</div>
+                        </div>
+                        <div class="case-stat">
+                            <div class="case-stat-value">92%</div>
+                            <div class="case-stat-label">Customer Satisfaction</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="chatbots" class="tab-content">
+                <div class="service-details">
+                    <div class="service-highlight">89%</div>
+                    <h2>Self-Service Rate</h2>
+                    <p>Our intelligent chatbots go beyond simple FAQ responses to handle complex multi-turn conversations, qualify leads in real-time, and seamlessly transfer to human agents when needed.</p>
+                    <p>Built on cutting-edge language models, our chatbots learn from every interaction, continuously improving their responses and expanding their knowledge base.</p>
+                    
+                    <div class="case-stats">
+                        <div class="case-stat">
+                            <div class="case-stat-value">40+</div>
+                            <div class="case-stat-label">Integrations</div>
+                        </div>
+                        <div class="case-stat">
+                            <div class="case-stat-value">85%</div>
+                            <div class="case-stat-label">Reduction in Tickets</div>
+                        </div>
+                        <div class="case-stat">
+                            <div class="case-stat-value">52%</div>
+                            <div class="case-stat-label">Faster Resolution</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="automation" class="tab-content">
+                <div class="service-details">
+                    <div class="service-highlight">2.5x</div>
+                    <h2>ROI Increase</h2>
+                    <p>Our workflow automation solutions streamline operations by intelligently routing tickets, extracting data from conversations, and triggering appropriate actions across your systems.</p>
+                    <p>Create custom automation workflows tailored to your business processes, with visual tools that require no coding expertise.</p>
+                    
+                    <div class="case-stats">
+                        <div class="case-stat">
+                            <div class="case-stat-value">73%</div>
+                            <div class="case-stat-label">Faster Processes</div>
+                        </div>
+                        <div class="case-stat">
+                            <div class="case-stat-value">97%</div>
+                            <div class="case-stat-label">Error Reduction</div>
+                        </div>
+                        <div class="case-stat">
+                            <div class="case-stat-value">42%</div>
+                            <div class="case-stat-label">Staff Productivity</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">2.5M+</div>
+                    <div class="stat-label">Conversations Handled</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">8</div>
+                    <div class="stat-label">Countries Served</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">87%</div>
+                    <div class="stat-label">Customer Satisfaction</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">80+</div>
+                    <div class="stat-label">Happy Clients</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Case Studies Section -->
+    <section id="case-studies" class="case-studies">
+        <div class="container">
+            <div class="section-header text-center">
+                <h2>Client Success Stories</h2>
+                <p>How leading companies transformed their customer experience</p>
+            </div>
+            
+            <div class="case-tabs">
+                <button class="case-tab-button active" data-case="global">
+                    <i class="fas fa-globe"></i> Global Success
+                </button>
+            </div>
+            
+            <div class="case-grid">
+                <div class="case-card">
+                    <div class="case-header">
+                        <img src="https://picsum.photos/seed/us-flag/32/24.jpg" alt="US Flag" class="case-flag">
+                        <div class="case-title">
+                            <h3>TechFlow Solutions</h3>
+                            <p class="case-industry">SaaS Provider • Austin, TX</p>
+                        </div>
+                    </div>
+                    <div class="case-content">
+                        <div class="quote">
+                            <p>"The Apptent voice AI solution completely transformed our support model. We reduced costs by 62% while increasing customer satisfaction by 40%."</p>
+                            <p style="text-align: right; font-style: italic; margin-top: 10px;">- Sarah Mnemovich, 45, COO</p>
+                        </div>
+                        
+                        <div class="case-challenge">
+                            <h4>The Challenge</h4>
+                            <p>TechFlow experienced a 380% increase in support queries after product expansion, overwhelming their support team and causing response times to spike to over 48 hours.</p>
+                        </div>
+                        
+                        <div class="case-stats">
+                            <div class="case-stat">
+                                <div class="case-stat-value">62%</div>
+                                <div class="case-stat-label">Cost Reduction</div>
+                            </div>
+                            <div class="case-stat">
+                                <div class="case-stat-value">40%</div>
+                                <div class="case-stat-label">Increased Satisfaction</div>
+                            </div>
+                            <div class="case-stat">
+                                <div class="case-stat-value">$2.1M</div>
+                                <div class="case-stat-label">Annual Savings</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="case-card">
+                    <div class="case-header">
+                        <img src="https://picsum.photos/seed/china-flag/32/24.jpg" alt="China Flag" class="case-flag">
+                        <div class="case-title">
+                            <h3>DigiLog Systems</h3>
+                            <p class="case-industry">Manufacturing Tech • Shanghai, China</p>
+                        </div>
+                    </div>
+                    <div class="case-content">
+                        <div class="quote">
+                            <p>"Apptent's multilingual capabilities were a game-changer for our global business. The system understands regional dialects and technical terminology flawlessly."</p>
+                            <p style="text-align: right; font-style: italic; margin-top: 10px;">- Wei Zhang, 39, Head of Customer Experience</p>
+                        </div>
+                        
+                        <div class="case-challenge">
+                            <h4>The Challenge</h4>
+                            <p>DigiLog needed to support customers across China in multiple dialects while maintaining technical accuracy in a highly specialized manufacturing software domain.</p>
+                        </div>
+                        
+                        <div class="case-stats">
+                            <div class="case-stat">
+                                <div class="case-stat-value">85%</div>
+                                <div class="case-stat-label">First Contact Resolution</div>
+                            </div>
+                            <div class="case-stat">
+                                <div class="case-stat-value">73%</div>
+                                <div class="case-stat-label">Reduced Response Times</div>
+                            </div>
+                            <div class="case-stat">
+                                <div class="case-stat-value">6.2x</div>
+                                <div class="case-stat-label">ROI</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section id="consultation" class="cta">
+        <div class="container">
+            <h2>Ready to Transform Your Customer Experience?</h2>
+            <p>Join hundreds of companies that have revolutionized their customer support with Apptent. Book a free consultation today.</p>
+            <button id="open-calendly" class="primary-button primary-button-white">Schedule Free Consultation</button>
+        </div>
+    </section>
+
+    <!-- Consultation Modal -->
+    <div id="consultation-modal" class="modal">
+        <div class="modal-content">
+            <button class="close-modal">&times;</button>
+            <div class="calendly-inline-widget" data-url="https://calendly.com/apptent/30min" style="min-width:320px;height:700px;"></div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h4>Services</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">AI Voice Agents</a></li>
+                        <li><a href="#">Intelligent Chatbots</a></li>
+                        <li><a href="#">Workflow Automation</a></li>
+                        <li><a href="#">Custom AI Solutions</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h4>Resources</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Success Stories</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">API Documentation</a></li>
+                        <li><a href="#">Contact Sales</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h4>Company</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Press</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h4>Contact</h4>
+                    <p class="contact-info"><i class="fas fa-envelope"></i>apptent@icloud.com</p>
+                    <p class="contact-info"><i class="fas fa-phone"></i>+1 (917) 261-3181</p>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 Apptent. All rights reserved. | Privacy Policy | Terms of Service</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenuToggle = document.querySelector('.mobile-menu-toggle');
+        const navMenu = document.querySelector('.nav-menu');
+        
+        mobileMenuToggle.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+        });
+        
+        // Service tabs
+        const tabButtons = document.querySelectorAll('.tab-button');
+        const tabContents = document.querySelectorAll('.tab-content');
+        
+        tabButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const targetTab = button.getAttribute('data-tab');
+                
+                // Remove active class from all buttons and contents
+                tabButtons.forEach(btn => btn.classList.remove('active'));
+                tabContents.forEach(content => content.classList.remove('active'));
+                
+                // Add active class to clicked button and corresponding content
+                button.classList.add('active');
+                document.getElementById(targetTab).classList.add('active');
+            });
+        });
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    window.scrollTo({
+                        top: target.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile menu if open
+                    navMenu.classList.remove('active');
+                }
+            });
+        });
+        
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.style.boxShadow = '0 4px 15px rgba(0,0,0,0.1)';
+            } else {
+                header.style.boxShadow = '0 2px 4px rgba(0,0,0,0.05)';
+            }
+        });
+        
+        // Calendly integration
+        const openCalendlyBtn = document.getElementById('open-calendly');
+        const consultationModal = document.getElementById('consultation-modal');
+        const closeModalBtn = document.querySelector('.close-modal');
+        
+        openCalendlyBtn.addEventListener('click', () => {
+            consultationModal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+        
+        closeModalBtn.addEventListener('click', () => {
+            consultationModal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        });
+        
+        consultationModal.addEventListener('click', (e) => {
+            if (e.target === consultationModal) {
+                consultationModal.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+        });
+        
+        // Load Calendly widget script dynamically
+        (function() {
+            var calendlyScript = document.createElement('script');
+            calendlyScript.type = 'text/javascript';
+            calendlyScript.src = 'https://assets.calendly.com/assets/external/widget.js';
+            document.head.appendChild(calendlyScript);
+        })();
+    </script>
+</body>
+</html>
